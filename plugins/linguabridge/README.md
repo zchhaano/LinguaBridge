@@ -4,6 +4,16 @@ Write a coding task in Chinese and read the answer in Chinese while the coding m
 
 Claude Code runs the Mod on ordinary prompt submission and adds a translation below the final answer. In Codex, review the two hooks under `/hooks` and install the companion launcher with `bash install-launcher.sh` from the installed plugin folder. Start `~/.local/bin/linguabridge-codex` to submit translations automatically. The regular Codex launcher only blocks Chinese prompts and offers an English draft when the guard is active.
 
+## Install in Claude Code
+
+Run this in a Claude Code session, then open a fresh session to load the Mod.
+
+```text
+/plugin install linguabridge --marketplace zchhaano/LinguaBridge
+```
+
+For Codex, follow the [marketplace and launcher instructions](https://github.com/zchhaano/LinguaBridge#codex-marketplace).
+
 ## What runs locally
 
 The hooks invoke Python. The Mod passes text on stdin. The translator calls only the local Ollama service on 127.0.0.1 port 11434. It sends translatable prompt and answer text to that service. It does not write conversation logs or use a remote fallback. Your coding client can still send translated text, project files and other context to its configured provider. Requests containing protected Chinese code are rejected instead of silently changing the code.

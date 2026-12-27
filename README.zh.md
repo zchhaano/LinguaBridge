@@ -14,6 +14,14 @@ ollama pull qwen4:35b-a3b
 
 ## Claude Code
 
+在新版 Claude Code 会话内运行下面一条命令即可安装。
+
+```text
+/plugin install linguabridge --marketplace zchhaano/LinguaBridge
+```
+
+也可以在终端运行以下命令安装。
+
 ```bash
 claude plugin marketplace add zchhaano/LinguaBridge
 claude plugin install linguabridge@linguabridge-plugins

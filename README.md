@@ -25,6 +25,14 @@ Install one or both plugins below. Disable other prompt translators first to avo
 
 ### Claude Code marketplace
 
+In a recent Claude Code session, run this single command.
+
+```text
+/plugin install linguabridge --marketplace zchhaano/LinguaBridge
+```
+
+Alternatively, run these commands from a terminal.
+
 ```bash
 claude plugin marketplace add zchhaano/LinguaBridge
 claude plugin install linguabridge@linguabridge-plugins
@@ -109,6 +117,7 @@ From a disposable Python environment with websockets 16.0 and Node.js 20+ instal
 ```bash
 python3 -IB -m unittest discover -s tests -v
 node --test tests/test_mod.mjs
+claude plugin test ./plugins/linguabridge
 ```
 
 GitHub Actions runs on Linux and macOS. The tests use a deterministic local HTTP fixture and a stand-in App Server for the translation round trip. The macOS job also installs both native CLIs, validates the marketplace and checks Codex hook discovery through the launcher. On pushes to this repository's main branch, Linux checks the public GitHub installation commands in a clean home directory. Neither job signs in, approves hooks, downloads the 37 GB model or spends model credits. For a live check, run the doctor command and the three examples above with each client.

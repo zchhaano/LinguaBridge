@@ -1,5 +1,6 @@
 {
   "name": "linguabridge-plugins",
+  "description": "Local Chinese and English translation for coding assistants using Ollama.",
   "owner": {
     "name": "zchhaano"
   },

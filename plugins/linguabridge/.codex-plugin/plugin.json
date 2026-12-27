@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Translate Chinese prompts into English and show final answers in Chinese with local Ollama.",
   "hooks": "./codex/hooks.json",
+  "interface": {
+    "displayName": "LinguaBridge",
+    "shortDescription": "Translate prompts and answers locally with Ollama.",
+    "longDescription": "Write in Chinese and review a Chinese translation of the response. For automatic English submission, install the companion launcher and review both hooks.",
+    "brandColor": "#0F766E",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
+  },
   "author": {
     "name": "zchhaano"
   },

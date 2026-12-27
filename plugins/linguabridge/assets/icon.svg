@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <title>LinguaBridge</title>
+  <rect width="128" height="128" rx="29" fill="#0B303B"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M22 37h34v20H22zM39 24v45" stroke="#7BF2CE" stroke-width="7"/>
+    <path d="m73 65 16-39 16 39M79 52h20" stroke="#F0FFFA" stroke-width="7"/>
+    <path d="M19 97Q64 53 109 97M19 85v17m90-17v17" stroke="#7BF2CE" stroke-width="7"/>
+    <path d="M43 98Q64 82 85 98" stroke="#F0FFFA" stroke-width="6"/>
+  </g>
+</svg>

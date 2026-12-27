@@ -41,6 +41,9 @@ jobs:
         run: |
           npm install --prefix "$RUNNER_TEMP/clients" --no-audit --no-fund @openai/codex@latest @anthropic-ai/claude-code@latest
           echo "$RUNNER_TEMP/clients/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Test the Mod in Claude Code
+        if: runner.os == 'macOS' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'zchhaano/LinguaBridge')
+        run: claude plugin test ./plugins/linguabridge
       - name: Validate local marketplace installs on macOS
         if: runner.os == 'macOS'
         shell: bash
