@@ -111,6 +111,6 @@ python3 -IB -m unittest discover -s tests -v
 node --test tests/test_mod.mjs
 ```
 
-GitHub Actions runs on Linux and macOS. The tests use a deterministic local HTTP fixture and a stand-in App Server for the translation round trip. The macOS job also installs both native CLIs, validates the marketplace and checks Codex hook discovery through the launcher. It does not sign in, approve hooks, download the 37 GB model or spend model credits. For a live check, run the doctor command and the three examples above with each client.
+GitHub Actions runs on Linux and macOS. The tests use a deterministic local HTTP fixture and a stand-in App Server for the translation round trip. The macOS job also installs both native CLIs, validates the marketplace and checks Codex hook discovery through the launcher. On pushes to this repository's main branch, Linux checks the public GitHub installation commands in a clean home directory. Neither job signs in, approves hooks, downloads the 37 GB model or spends model credits. For a live check, run the doctor command and the three examples above with each client.
 
 Report issues with your CLI and Python versions and a minimal redacted example at [GitHub Issues](https://github.com/zchhaano/LinguaBridge/issues). Never include private prompts or access keys.

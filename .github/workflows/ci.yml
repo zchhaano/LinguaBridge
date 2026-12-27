@@ -36,8 +36,8 @@ jobs:
           sh -n plugins/linguabridge/linguabridge-codex
           python3 -IB -m unittest discover -s tests -v
           node --test tests/test_mod.mjs
-      - name: Install native CLI clients on macOS
-        if: runner.os == 'macOS'
+      - name: Install native CLI clients
+        if: runner.os == 'macOS' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'zchhaano/LinguaBridge')
         run: |
           npm install --prefix "$RUNNER_TEMP/clients" --no-audit --no-fund @openai/codex@latest @anthropic-ai/claude-code@latest
           echo "$RUNNER_TEMP/clients/node_modules/.bin" >> "$GITHUB_PATH"
@@ -57,4 +57,26 @@ jobs:
           status=0
           "$HOME/.local/bin/linguabridge-codex" --check || status=$?
           # Exit 3 means both hooks were discovered and await manual review.
+          test "$status" = 0 || test "$status" = 3
+      - name: Install from the public GitHub marketplaces
+        if: runner.os == 'Linux' && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'zchhaano/LinguaBridge'
+        shell: bash
+        run: |
+          export HOME="$RUNNER_TEMP/LinguaBridge Public"
+          export CODEX_HOME="$HOME/.codex"
+          export CLAUDE_CONFIG_DIR="$HOME/.claude"
+          export GIT_TERMINAL_PROMPT=0
+          mkdir -p "$CODEX_HOME" "$CLAUDE_CONFIG_DIR"
+          cd "$RUNNER_TEMP"
+          claude --version
+          codex --version
+          claude plugin marketplace add zchhaano/LinguaBridge
+          claude plugin install linguabridge@linguabridge-plugins
+          claude plugin list | grep -F 'linguabridge@linguabridge-plugins'
+          codex plugin marketplace add zchhaano/LinguaBridge
+          plugin_dir="$(codex plugin add linguabridge@linguabridge-plugins --json | python3 -c 'import json,sys; print(json.load(sys.stdin)["installedPath"])')"
+          test -n "$plugin_dir"
+          bash "$plugin_dir/install-launcher.sh"
+          status=0
+          "$HOME/.local/bin/linguabridge-codex" --check || status=$?
           test "$status" = 0 || test "$status" = 3
