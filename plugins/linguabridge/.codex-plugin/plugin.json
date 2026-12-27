@@ -1,0 +1,12 @@
+{
+  "name": "linguabridge",
+  "version": "0.1.0",
+  "description": "Translate Chinese prompts into English and show final answers in Chinese with local Ollama.",
+  "hooks": "./codex/hooks.json",
+  "author": {
+    "name": "zchhaano"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/zchhaano/LinguaBridge",
+  "repository": "https://github.com/zchhaano/LinguaBridge"
+}

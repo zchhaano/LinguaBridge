@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+base="$HOME/.local/share/linguabridge"
+IFS= read -r plugin < "$base/plugin-path"
+if [ ! -f "$plugin/bridge.py" ]; then
+  echo 'Missing LinguaBridge plugin. Rerun the Codex launcher setup from the installed plugin.' >&2
+  exit 1
+fi
+exec "$base/venv/bin/python" -IB "$plugin/bridge.py" "$@"

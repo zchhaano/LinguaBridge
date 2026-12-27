@@ -1,0 +1,14 @@
+{
+  "name": "linguabridge-plugins",
+  "owner": {
+    "name": "zchhaano"
+  },
+  "plugins": [
+    {
+      "name": "linguabridge",
+      "version": "0.1.0",
+      "description": "Translate prompts and final answers locally in Claude Code using Ollama.",
+      "source": "./plugins/linguabridge"
+    }
+  ]
+}

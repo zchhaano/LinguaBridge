@@ -1,0 +1,18 @@
+{
+  "modules": [
+    "./register.mjs"
+  ],
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -IB \"${CLAUDE_PLUGIN_ROOT}/translate.py\" guard",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+name: Test LinguaBridge
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install test dependency
+        run: python3 -m pip install websockets==16.0
+      - name: Check packaging, translator, private socket and Mod
+        run: |
+          bash -n install.sh
+          bash -n plugins/linguabridge/install-launcher.sh
+          sh -n plugins/linguabridge/linguabridge-codex
+          python3 -IB -m unittest discover -s tests -v
+          node --test tests/test_mod.mjs
+      - name: Install native CLI clients on macOS
+        if: runner.os == 'macOS'
+        run: |
+          npm install --prefix "$RUNNER_TEMP/clients" --no-audit --no-fund @openai/codex@latest @anthropic-ai/claude-code@latest
+          echo "$RUNNER_TEMP/clients/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Validate local marketplace installs on macOS
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          export HOME="$RUNNER_TEMP/LinguaBridge Test"
+          export CODEX_HOME="$HOME/.codex"
+          export CLAUDE_CONFIG_DIR="$HOME/.claude"
+          mkdir -p "$CODEX_HOME" "$CLAUDE_CONFIG_DIR"
+          claude --version
+          codex --version
+          bash install.sh both
+          claude plugin list | grep -F 'linguabridge@linguabridge-plugins'
+          codex plugin list --json | grep -F 'linguabridge@linguabridge-plugins'
+          status=0
+          "$HOME/.local/bin/linguabridge-codex" --check || status=$?
+          # Exit 3 means both hooks were discovered and await manual review.
+          test "$status" = 0 || test "$status" = 3

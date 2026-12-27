@@ -1,0 +1,26 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -IB \"${PLUGIN_ROOT}/translate.py\" codex",
+            "timeout": 270
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -IB \"${PLUGIN_ROOT}/translate.py\" codex",
+            "timeout": 300
+          }
+        ]
+      }
+    ]
+  }
+}
